@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Teknik Resim Öğretmeni</title>
-<meta name="description" content="Elle çizilmiş teknik resimdeki eksikleri ve hataları gösterir, doğrusunu çizer.">
+<meta name="description" content="Elle çizilmiş teknik resimdeki eksikleri ve hataları gösterir, doğrusunu çizer. Yapay zekâ gerekmez.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23184a6b'/><path d='M7 24V8h7v7h11v9z' fill='none' stroke='white' stroke-width='2.4'/></svg>">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -24,19 +24,24 @@
       <p class="note" data-t="privacy"></p></div>
     <div class="step"><h2><b>2</b><span data-t="s2"></span></h2>
       <p data-t="s2p"></p>
-      <div class="row"><button id="copyImg" data-t="copyImg" disabled></button><button id="saveImg" data-t="saveImg" disabled></button><button id="copyPrompt" data-t="copyPrompt" disabled></button></div></div>
+      <div class="row"><button id="read" class="main" data-t="read" disabled></button><button id="again" data-t="again" hidden></button></div></div>
     <div class="step"><h2><b>3</b><span data-t="s3"></span></h2>
-      <label for="answer" data-t="s3p"></label><textarea id="answer" rows="4" spellcheck="false" placeholder='{"width": …, "views": […], "dims": […]}'></textarea>
-      <div class="row"><button id="go" class="main" data-t="go"></button><label class="tick"><input type="checkbox" id="scaled" checked><span data-t="scaled"></span></label></div></div>
+      <p data-t="s3p"></p>
+      <div class="row"><button id="go" class="main" data-t="go" disabled></button><label class="tick"><input type="checkbox" id="scaled" checked><span data-t="scaled"></span></label></div></div>
   </div>
   <p id="msg" role="status"></p>
   <div id="work" hidden>
-    <div class="sheet"><div class="bar"><button id="corner" data-t="corner"></button><button id="cornerOk" class="main" data-t="cornerOk" hidden></button><span class="grow"></span><span id="views" hidden><button data-show="marks" data-t="showMarks"></button> <button data-show="read" data-t="showRead"></button> <button data-show="none" data-t="showNone"></button></span></div>
+    <div class="sheet"><div class="bar"><button id="corner" data-t="corner"></button><button id="cornerOk" class="main" data-t="cornerOk" hidden></button><span class="grow"></span><span id="edit" hidden><button id="addLine" data-t="addLine" aria-pressed="false"></button> <button id="addDim" data-t="addDim" aria-pressed="false"></button></span><label id="sysBox" class="tick"><span data-t="system"></span><select id="sys"><option value="1" data-t="sys1"></option><option value="3" data-t="sys3"></option></select></label><span id="views" hidden><button data-show="marks" data-t="showMarks"></button> <button data-show="read" data-t="showRead"></button> <button data-show="none" data-t="showNone"></button></span></div>
       <div id="stage"><canvas id="canvas"></canvas><svg id="over" aria-hidden="true"></svg></div></div>
-    <aside id="result" hidden><h2 id="count"></h2><p id="readNote" class="note"></p><ol id="list"></ol>
-      <div class="row"><button id="dxf" data-t="dxf"></button><button id="png" data-t="png"></button></div><p class="note" data-t="dxfNote"></p>
-      <h3 data-t="dims"></h3><p class="note" data-t="dimsNote"></p><div class="scroll"><table><tbody id="dimRows"></tbody></table></div></aside>
+    <aside id="side" hidden>
+      <div id="result" hidden><h2 id="count"></h2><p id="readNote" class="note"></p><ol id="list"></ol>
+        <div class="row"><button id="dxf" data-t="dxf"></button><button id="png" data-t="png"></button></div><p class="note" data-t="dxfNote"></p></div>
+      <h2 data-t="dims"></h2><p class="note" data-t="dimsNote"></p><div id="dimRows"></div>
+    </aside>
   </div>
+  <details id="ai"><summary data-t="ai"></summary><p data-t="aip"></p>
+    <div class="row"><button id="copyImg" data-t="copyImg" disabled></button><button id="saveImg" data-t="saveImg" disabled></button><button id="copyPrompt" data-t="copyPrompt" disabled></button></div>
+    <label for="answer" data-t="aia"></label><textarea id="answer" rows="4" spellcheck="false"></textarea><div class="row"><button id="goAi" data-t="goAi"></button></div></details>
 </section>
 <section id="hunt" role="tabpanel" aria-labelledby="tab-hunt" hidden>
   <p class="lead" data-t="huntLead"></p>
@@ -54,6 +59,6 @@
 </main>
 <div id="printArea"></div>
 <footer><p data-t="limits"></p></footer>
-<script src="src/solid.js"></script><script src="src/make.js"></script><script src="src/check.js"></script><script src="src/render.js"></script><script src="src/prompt.js"></script><script src="src/ink.js"></script><script src="src/text.js"></script><script src="src/photo.js"></script><script src="examples/sample.js"></script><script src="src/words.js"></script><script src="src/ui.js"></script>
+<script src="src/solid.js"></script><script src="src/make.js"></script><script src="src/check.js"></script><script src="src/render.js"></script><script src="src/prompt.js"></script><script src="src/ink.js"></script><script src="src/read.js"></script><script src="src/text.js"></script><script src="src/photo.js"></script><script src="examples/sample.js"></script><script src="src/words.js"></script><script src="src/ui.js"></script>
 </body>
 </html>
